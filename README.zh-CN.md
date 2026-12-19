@@ -13,7 +13,12 @@ npx skills add magnolooo/otterly-health-lite
 
 > English: [README.md](README.md)
 
-![Otterly Health Lite 演示：小水獭 HRV 状态、睡眠分、心情月历与经期倒计时](docs/demo.png)
+![Otterly Health Lite 英文演示：小水獭 HRV 状态、睡眠分、心情月历与经期倒计时](docs/screenshot-en.png)
+
+演示页可切换 **中文 / English / 日本語 / 한국어**（默认英文），描述文案和
+预览截图都会跟着语言一起换。四语截图：[English](docs/screenshot-en.png) ·
+[中文](docs/screenshot-zh.png) · [日本語](docs/screenshot-ja.png) ·
+[한국어](docs/screenshot-ko.png)
 
 演示和完整版**共用同一套界面**——很浅的淡黄色、暖黄像素小水獭、大字留白、胶囊按钮。付费买的是功能（Apple 健康同步、腕温排卵预测、长期趋势解读、主题装扮、心情月报），不是 UI。
 

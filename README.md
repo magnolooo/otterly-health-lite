@@ -17,7 +17,13 @@ npx skills add magnolooo/otterly-health-lite
 
 > 中文说明：[README.zh-CN.md](README.zh-CN.md)
 
-![Otterly Health Lite demo: otter HRV state, sleep score, mood calendar and period countdown on a pale-yellow page](docs/demo.png)
+![Otterly Health Lite demo in English: otter HRV state, sleep score, mood calendar and period countdown on a pale-yellow page](docs/screenshot-en.png)
+
+The demo switches between **English / 中文 / 日本語 / 한국어** (English by
+default) — the description and the preview screenshot follow the language
+you pick. Screenshots: [English](docs/screenshot-en.png) ·
+[中文](docs/screenshot-zh.png) · [日本語](docs/screenshot-ja.png) ·
+[한국어](docs/screenshot-ko.png)
 
 The demo shares the **same look as the full version** — pale yellow,
 warm pixel otter, big type, capsule buttons. What the full version sells

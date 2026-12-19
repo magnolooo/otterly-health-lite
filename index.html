@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Otterly Health Lite · 小水獭身体日记</title>
+<title>Otterly Health Lite · Otter Body Diary</title>
 <meta name="description" content="A cute otter body diary: HRV body state, sleep score, mood calendar, period prediction and a home-screen widget. Free lite demo, full version on Capafy.">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#fff7d6;color:#5b4a2f;font-family:-apple-system,"PingFang SC","Hiragino Sans",sans-serif;padding:20px 16px 48px}
+  body{background:#fff7d6;color:#5b4a2f;font-family:-apple-system,"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Noto Sans KR","Malgun Gothic",sans-serif;padding:20px 16px 48px}
   .wrap{max-width:880px;margin:0 auto}
   header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
   header img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 14px rgba(180,140,60,.25)}
@@ -15,11 +15,14 @@
   .sub{font-size:16px;color:#8a744e;margin-top:2px}
   .pill{display:inline-block;background:#fff;border:2px solid #f0dfae;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
   .demo-tag{background:#ffe9a8}
+  .langbar{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  .langbar button{background:#fff;border:2px solid #f0dfae;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;color:#5b4a2f;cursor:pointer}
+  .langbar button.on{background:#ffb84d;border-color:#ffb84d;color:#fff}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}.langbar{margin-left:0}}
   .card{background:#fffdf4;border:2px solid #f3e5b8;border-radius:24px;padding:20px;box-shadow:0 6px 18px rgba(180,140,60,.10)}
   .card h2{font-size:19px;margin-bottom:12px}
-  .big{font-size:44px;font-weight:800;line-height:1.1}
+  .big{font-size:44px;font-weight:800;line-height:1.15;overflow-wrap:break-word}
   .muted{color:#8a744e;font-size:14px;line-height:1.6}
   input[type=range]{width:100%;accent-color:#f2b84b;height:32px}
   .energy{height:18px;border-radius:999px;background:linear-gradient(90deg,#bfe3ff,#ffd6e8);overflow:hidden;margin:10px 0}
@@ -30,115 +33,296 @@
   button.ghost{background:#fff;border:2px solid #f0dfae}
   button.on{background:#ffb84d;color:#fff}
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
-  .cal span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#fff7d6;font-size:18px}
+  .cal span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#fff7d6;font-size:18px;overflow:hidden}
   .cal span.today{outline:3px solid #ffb84d;font-weight:800}
   .bars{display:flex;align-items:flex-end;gap:10px;height:110px;margin-top:8px}
   .bars div{flex:1;background:linear-gradient(180deg,#ffd97a,#ffb84d);border-radius:10px 10px 4px 4px;position:relative}
-  .bars label{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:12px;color:#8a744e}
+  .bars label{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:12px;color:#8a744e;white-space:nowrap}
   .widget{background:#fff7d6;border:2px dashed #e8cf8a;border-radius:20px;padding:16px;display:flex;gap:14px;align-items:center}
-  .widget img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+  .widget img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
   table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.7}
   td,th{padding:8px 6px;border-bottom:1px solid #f3e5b8;text-align:left;vertical-align:top}
   footer{margin-top:26px;text-align:center}
-  .locked{opacity:.75}
+  .shot{width:100%;border-radius:16px;border:2px solid #f3e5b8;display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <img src="assets/otter.jpg" alt="Otterly Health 小水獭">
+    <img src="assets/otter.jpg" alt="Otterly Health otter">
     <div>
       <h1>Otterly Health Lite 🦦</h1>
-      <p class="sub">打开就是一只知道你今天累不累的小水獭</p>
+      <p class="sub" data-i18n="sub"></p>
     </div>
-    <span class="pill demo-tag">演示数据 · Demo data</span>
+    <span class="pill demo-tag" data-i18n="demoTag"></span>
+    <nav class="langbar" aria-label="Language">
+      <button data-lang="en" onclick="setLang('en')">English</button>
+      <button data-lang="zh" onclick="setLang('zh')">中文</button>
+      <button data-lang="ja" onclick="setLang('ja')">日本語</button>
+      <button data-lang="ko" onclick="setLang('ko')">한국어</button>
+    </nav>
   </header>
-  <p class="muted">HRV 四档状态、睡眠分、记心情月历、经期倒计时，一屏看完。这一页是零安装演示，数据是模拟的；完整版同步你的 Apple 健康，数据只存你自己的空间、不上传第三方。</p>
+  <p class="muted" data-i18n="intro"></p>
 
   <div class="grid">
     <section class="card">
-      <h2>今天的身体状态</h2>
+      <h2 data-i18n="stateTitle"></h2>
       <div class="big" id="state">Chill</div>
       <div class="energy"><i id="energyBar" style="width:65%"></i></div>
-      <p class="muted" id="stateNote">HRV 在你的舒服区里，今天适合正常节奏。</p>
-      <label class="muted">拖动试试 HRV（ms）：<b id="hrvVal">52</b></label>
+      <p class="muted" id="stateNote"></p>
+      <label class="muted"><span data-i18n="hrvLabel"></span> <b id="hrvVal">52</b></label>
       <input type="range" id="hrv" min="15" max="110" value="52">
-      <p class="muted">四档：超放松 / Chill / Tense / ストレス，按你自己的 HRV 分布判断，不是实时监测。</p>
+      <p class="muted" data-i18n="stateNote2"></p>
     </section>
 
     <section class="card">
-      <h2>昨晚睡眠分</h2>
-      <div class="big"><span id="sleepScore">85</span><span style="font-size:20px"> 分</span></div>
-      <p class="muted">时长 50 + 规律 30 + 中断 20，自动算，不用手填。</p>
-      <label class="muted">睡了几小时：<b id="hoursVal">7.5</b></label>
+      <h2 data-i18n="sleepTitle"></h2>
+      <div class="big"><span id="sleepScore">85</span><span style="font-size:20px" data-i18n="scoreUnit"></span></div>
+      <p class="muted" data-i18n="sleepFormula"></p>
+      <label class="muted"><span data-i18n="hoursLabel"></span> <b id="hoursVal">7.5</b></label>
       <input type="range" id="hours" min="4" max="10" step="0.5" value="7.5">
-      <label class="muted">作息规律（0–100%）：<b id="regVal">80</b></label>
+      <label class="muted"><span data-i18n="regLabel"></span> <b id="regVal">80</b></label>
       <input type="range" id="reg" min="0" max="100" value="80">
     </section>
 
     <section class="card">
-      <h2>记心情 · 本月</h2>
+      <h2 data-i18n="moodTitle"></h2>
       <div class="cal" id="cal"></div>
-      <p class="muted" style="margin-top:10px">晚上给今天选一个心情，进月历。点下面的表情试试：</p>
+      <p class="muted" style="margin-top:10px" data-i18n="moodNote"></p>
       <div class="row" id="moods" style="margin-top:8px"></div>
     </section>
 
     <section class="card">
-      <h2>经期倒计时</h2>
-      <div class="big">还有 <span id="periodDays">6</span> 天</div>
-      <p class="muted">按你的平均周期预计（演示）。完整版还有腕温规律学习与排卵预测，积累晚数如实显示，不假装学出来。</p>
+      <h2 data-i18n="periodTitle"></h2>
+      <div class="big" id="periodBig"></div>
+      <p class="muted" data-i18n="periodNote"></p>
       <div class="row" style="margin-top:12px">
-        <button class="ghost" onclick="setPeriod(2)">还有 2 天</button>
-        <button class="ghost" onclick="setPeriod(6)">还有 6 天</button>
-        <button class="ghost" onclick="setPeriod(14)">还有 14 天</button>
+        <button class="ghost" data-period="2" onclick="setPeriod(2)"></button>
+        <button class="ghost" data-period="6" onclick="setPeriod(6)"></button>
+        <button class="ghost" data-period="14" onclick="setPeriod(14)"></button>
       </div>
     </section>
 
     <section class="card">
-      <h2>近 7 天睡眠分</h2>
+      <h2 data-i18n="trendTitle"></h2>
       <div class="bars" id="bars"></div>
-      <p class="muted" style="margin-top:28px">免费版看近 7 天；长期趋势解读（为什么累、和周期什么关系）在完整版。</p>
+      <p class="muted" style="margin-top:28px" data-i18n="trendNote"></p>
     </section>
 
     <section class="card">
-      <h2>桌面小组件预览</h2>
+      <h2 data-i18n="widgetTitle"></h2>
       <div class="widget">
         <img src="assets/otter.jpg" alt="">
         <div>
-          <b id="wState">Chill</b> · 睡眠 <b id="wSleep">85</b> 分<br>
-          <span class="muted">🩸 还有 <span id="wPeriod">6</span> 天 · 💗 记心情</span>
+          <b id="wState">Chill</b> · <span data-i18n="wSleepLabel"></span> <b id="wSleep">85</b><span data-i18n="scoreUnit"></span><br>
+          <span class="muted">🩸 <span id="wPeriod"></span> · 💗 <span data-i18n="wMood"></span></span>
         </div>
       </div>
-      <p class="muted" style="margin-top:10px">iPhone 长方形小组件，一睁眼就看到今天状态。</p>
+      <p class="muted" style="margin-top:10px" data-i18n="widgetNote"></p>
     </section>
   </div>
 
   <section class="card" style="margin-top:16px">
-    <h2>免费版 vs 完整版</h2>
+    <h2 data-i18n="compareTitle"></h2>
     <table>
-      <tr><th></th><th>Lite（这个仓库）</th><th>完整版 · Capafy US$4.99 一次性</th></tr>
-      <tr><td>小水獭 HRV 状态 / 睡眠分 / 记心情月历 / 经期预计 / 小组件</td><td>✅ 演示 + Skill</td><td>✅ 同步你的 Apple 健康</td></tr>
-      <tr><td>趋势</td><td>近 7 天</td><td>长期趋势解读</td></tr>
-      <tr><td>腕温规律 / 排卵预测</td><td>—</td><td>✅</td></tr>
-      <tr><td>主题装扮 / 心情月报 / 梦话整理</td><td>—</td><td>✅</td></tr>
+      <tr><th></th><th data-i18n="thLite"></th><th data-i18n="thFull"></th></tr>
+      <tr><td data-i18n="rowCore"></td><td data-i18n="rowCoreLite"></td><td data-i18n="rowCoreFull"></td></tr>
+      <tr><td data-i18n="rowTrend"></td><td data-i18n="rowTrendLite"></td><td data-i18n="rowTrendFull"></td></tr>
+      <tr><td data-i18n="rowWrist"></td><td>—</td><td>✅</td></tr>
+      <tr><td data-i18n="rowExtra"></td><td>—</td><td>✅</td></tr>
     </table>
     <div class="row" style="margin-top:16px">
-      <a class="btn" href="https://capafy.ai/zh/publisher/Magnolooo">完整版在 Capafy →</a>
-      <span class="muted">审核通过后这里换直达链接。姊妹项目：<a href="https://github.com/magnolooo/otterly-lucky-lite">Otterly Lucky Lite</a> · <a href="https://github.com/magnolooo/otterly-daily-lite">Otterly Daily Lite</a></span>
+      <a class="btn" href="https://capafy.ai/zh/publisher/Magnolooo" data-i18n="capafyBtn"></a>
+      <span class="muted"><span data-i18n="sisterNote"></span> <a href="https://github.com/magnolooo/otterly-lucky-lite">Otterly Lucky Lite</a> · <a href="https://github.com/magnolooo/otterly-daily-lite">Otterly Daily Lite</a></span>
     </div>
   </section>
 
+  <section class="card" id="showcase" style="margin-top:16px">
+    <h2 data-i18n="shotTitle"></h2>
+    <img class="shot" id="shotImg" src="docs/screenshot-en.png" alt="Otterly Health Lite screenshot">
+    <p class="muted" style="margin-top:10px" data-i18n="shotNote"></p>
+  </section>
+
   <footer>
-    <p class="muted">日记与自我观察工具，非医疗器械，不做诊断治疗建议；经期/排卵为估算。健康数据只存本地/你自己的空间，无追踪。</p>
+    <p class="muted" data-i18n="footer"></p>
   </footer>
 </div>
 <script>
+const I18N = {
+en:{
+  htmlLang:"en", title:"Otterly Health Lite · Otter Body Diary",
+  sub:"Open it and an otter tells you how tired you are today",
+  demoTag:"Demo data",
+  intro:"Four HRV body states, a sleep score, a mood calendar and a period countdown — one screen. This is a zero-install demo with simulated data; the full version syncs your Apple Health, and your data stays in your own space, never uploaded to third parties.",
+  stateTitle:"Today's body state",
+  states:[["Super relaxed","Your HRV is high and your body is recovering well. Take it slow today.",92],
+          ["Chill","Your HRV is in your comfort zone. A normal pace suits today.",65],
+          ["Tense","A little tight. Rest early tonight and don't push through.",42],
+          ["Stressed","Your body is asking for rest. Sleep comes first today.",22]],
+  hrvLabel:"Drag to try HRV (ms):",
+  stateNote2:"Four states: Super relaxed / Chill / Tense / Stressed, judged against your own HRV distribution — not real-time monitoring.",
+  sleepTitle:"Last night's sleep score", scoreUnit:" pts",
+  sleepFormula:"Duration 50 + regularity 30 + interruptions 20, calculated for you.",
+  hoursLabel:"Hours slept:", regLabel:"Regularity (0–100%):",
+  moodTitle:"Mood calendar · this month",
+  moodNote:"Pick today's mood in the evening and it joins the calendar. Tap a face to try:",
+  busy:"busy", daySuffix:"",
+  periodTitle:"Period countdown",
+  periodBig:d=>"In "+d+" days", periodBtn:d=>"In "+d+" days",
+  periodNote:"Estimated from your average cycle (demo). The full version adds wrist-temperature pattern learning and ovulation prediction, honestly showing how many nights it has learned from.",
+  trendTitle:"Sleep score, last 7 days",
+  days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+  trendNote:"Lite shows the last 7 days; long-term trend reading (why you're tired, how it relates to your cycle) is in the full version.",
+  widgetTitle:"Home-screen widget preview", wSleepLabel:"Sleep", wMood:"Log mood",
+  widgetNote:"An iPhone rectangular widget — see today's state the moment you wake up.",
+  compareTitle:"Free vs full", thLite:"Lite (this repo)", thFull:"Full version · Capafy US$4.99 one-time",
+  rowCore:"Otter HRV state / sleep score / mood calendar / period prediction / widget",
+  rowCoreLite:"✅ Demo + skill", rowCoreFull:"✅ Synced from your Apple Health",
+  rowTrend:"Trend", rowTrendLite:"Last 7 days", rowTrendFull:"Long-term trend reading",
+  rowWrist:"Wrist-temperature pattern / ovulation prediction",
+  rowExtra:"Theme outfits / mood monthly report / dream-talk notes",
+  capafyBtn:"Full version on Capafy →",
+  sisterNote:"Direct link added once review passes. Sister projects:",
+  shotTitle:"Preview", shotNote:"This screenshot follows the language you pick above — English, 中文， 日本語 and 한국어 are all available.",
+  footer:"A diary and self-observation tool, not a medical device; no diagnosis or treatment advice. Period and ovulation figures are estimates. Health data stays local / in your own space, with no tracking."
+},
+zh:{
+  htmlLang:"zh-CN", title:"Otterly Health Lite · 小水獭身体日记",
+  sub:"打开就是一只知道你今天累不累的小水獭",
+  demoTag:"演示数据",
+  intro:"HRV 四档状态、睡眠分、记心情月历、经期倒计时，一屏看完。这一页是零安装演示，数据是模拟的；完整版同步你的 Apple 健康，数据只存你自己的空间、不上传第三方。",
+  stateTitle:"今天的身体状态",
+  states:[["超放松","HRV 很高，身体在好好恢复，今天可以慢慢来。",92],
+          ["Chill","HRV 在你的舒服区里，今天适合正常节奏。",65],
+          ["Tense","有点紧绷，今晚早点休息，别硬撑。",42],
+          ["ストレス","身体在喊累，今天优先休息和睡觉。",22]],
+  hrvLabel:"拖动试试 HRV（ms）：",
+  stateNote2:"四档：超放松 / Chill / Tense / ストレス，按你自己的 HRV 分布判断，不是实时监测。",
+  sleepTitle:"昨晚睡眠分", scoreUnit:" 分",
+  sleepFormula:"时长 50 + 规律 30 + 中断 20，自动算，不用手填。",
+  hoursLabel:"睡了几小时：", regLabel:"作息规律（0–100%）：",
+  moodTitle:"记心情 · 本月",
+  moodNote:"晚上给今天选一个心情，进月历。点下面的表情试试：",
+  busy:"忙", daySuffix:" 日",
+  periodTitle:"经期倒计时",
+  periodBig:d=>"还有 "+d+" 天", periodBtn:d=>"还有 "+d+" 天",
+  periodNote:"按你的平均周期预计（演示）。完整版还有腕温规律学习与排卵预测，积累晚数如实显示，不假装学出来。",
+  trendTitle:"近 7 天睡眠分",
+  days:["一","二","三","四","五","六","日"],
+  trendNote:"免费版看近 7 天；长期趋势解读（为什么累、和周期什么关系）在完整版。",
+  widgetTitle:"桌面小组件预览", wSleepLabel:"睡眠", wMood:"记心情",
+  widgetNote:"iPhone 长方形小组件，一睁眼就看到今天状态。",
+  compareTitle:"免费版 vs 完整版", thLite:"Lite（这个仓库）", thFull:"完整版 · Capafy US$4.99 一次性",
+  rowCore:"小水獭 HRV 状态 / 睡眠分 / 记心情月历 / 经期预测 / 小组件",
+  rowCoreLite:"✅ 演示 + Skill", rowCoreFull:"✅ 同步你的 Apple 健康",
+  rowTrend:"趋势", rowTrendLite:"近 7 天", rowTrendFull:"长期趋势解读",
+  rowWrist:"腕温规律 / 排卵预测",
+  rowExtra:"主题装扮 / 心情月报 / 梦话整理",
+  capafyBtn:"完整版在 Capafy →",
+  sisterNote:"审核通过后这里换直达链接。姊妹项目：",
+  shotTitle:"界面预览", shotNote:"这张截图会跟着上面的语言切换一起换——中文 / English / 日本語 / 한국어 四语都有。",
+  footer:"日记与自我观察工具，非医疗器械，不做诊断治疗建议；经期/排卵为估算。健康数据只存本地/你自己的空间，无追踪。"
+},
+ja:{
+  htmlLang:"ja", title:"Otterly Health Lite · カワウソからだ日記",
+  sub:"開けば、今日どれくらい疲れているか教えてくれるカワウソ",
+  demoTag:"デモデータ",
+  intro:"HRVの4段階ステータス、睡眠スコア、気分カレンダー、生理予測のカウントダウンを1画面で。これはインストール不要のデモで、データはシミュレーションです。フル版はAppleヘルスケアと同期し、データは自分のスペースにだけ保存され、第三者に送信されません。",
+  stateTitle:"今日のからだの状態",
+  states:[["超リラックス","HRVが高く、からだがよく回復しています。今日はゆっくりどうぞ。",92],
+          ["Chill","HRVは快適ゾーンの中。今日は通常ペースが合っています。",65],
+          ["Tense","少し張っています。今夜は早めに休んで、無理しないで。",42],
+          ["ストレス","からだが休みたがっています。今日は睡眠を優先して。",22]],
+  hrvLabel:"ドラッグしてHRVを試す（ms）：",
+  stateNote2:"4段階：超リラックス / Chill / Tense / ストレス。自分のHRV分布で判定し、リアルタイム監視ではありません。",
+  sleepTitle:"昨夜の睡眠スコア", scoreUnit:" 点",
+  sleepFormula:"時間50 + 規則性30 + 中断20。自動計算で、手入力は不要です。",
+  hoursLabel:"睡眠時間（時間）：", regLabel:"生活リズムの規則性（0–100%）：",
+  moodTitle:"気分カレンダー · 今月",
+  moodNote:"夜に今日の気分を選ぶとカレンダーに入ります。下の顔をタップして試して：",
+  busy:"忙", daySuffix:"日",
+  periodTitle:"生理予測カウントダウン",
+  periodBig:d=>"あと "+d+" 日", periodBtn:d=>"あと "+d+" 日",
+  periodNote:"平均周期からの予測です（デモ）。フル版では手首温度のパターン学習と排卵予測もあり、学習した夜数を正直に表示します。",
+  trendTitle:"直近7日の睡眠スコア",
+  days:["月","火","水","木","金","土","日"],
+  trendNote:"無料版は直近7日まで。長期トレンドの読み解き（なぜ疲れるか、周期との関係）はフル版で。",
+  widgetTitle:"ホーム画面ウィジェット", wSleepLabel:"睡眠", wMood:"気分を記録",
+  widgetNote:"iPhoneの長方形ウィジェット。目覚めた瞬間に今日の状態が見えます。",
+  compareTitle:"無料版 vs フル版", thLite:"Lite（このリポジトリ）", thFull:"フル版 · Capafy US$4.99 買い切り",
+  rowCore:"カワウソHRVステータス / 睡眠スコア / 気分カレンダー / 生理予測 / ウィジェット",
+  rowCoreLite:"✅ デモ + Skill", rowCoreFull:"✅ Appleヘルスケアと同期",
+  rowTrend:"トレンド", rowTrendLite:"直近7日", rowTrendFull:"長期トレンドの読み解き",
+  rowWrist:"手首温度パターン / 排卵予測",
+  rowExtra:"テーマ着せ替え / 気分月報 / 寝言メモ",
+  capafyBtn:"フル版はCapafyで →",
+  sisterNote:"審査通過後に直リンクへ差し替えます。姉妹プロジェクト：",
+  shotTitle:"プレビュー", shotNote:"このスクリーンショットは上の言語切り替えに合わせて変わります——日本語 / English / 中文 / 한국어 の4言語対応。",
+  footer:"日記とセルフ観察のツールであり、医療機器ではありません。診断や治療の助言はしません。生理・排卵の数値は推定です。健康データはローカル／自分のスペースにのみ保存され、追跡はありません。"
+},
+ko:{
+  htmlLang:"ko", title:"Otterly Health Lite · 수달 몸 일기",
+  sub:"열면 오늘 얼마나 피곤한지 알려주는 수달",
+  demoTag:"데모 데이터",
+  intro:"HRV 4단계 상태, 수면 점수, 기분 달력, 생리 예측 카운트다운을 한 화면에. 이 페이지는 설치 없는 데모로 데이터는 시뮬레이션입니다. 풀 버전은 Apple 건강과 동기화되며, 데이터는 내 공간에만 저장되고 제3자에게 전송되지 않습니다.",
+  stateTitle:"오늘의 몸 상태",
+  states:[["완전 릴랙스","HRV가 높고 몸이 잘 회복 중이에요. 오늘은 천천히 가도 좋아요.",92],
+          ["Chill","HRV가 편안한 구간에 있어요. 오늘은 평소 속도가 잘 맞아요.",65],
+          ["Tense","조금 긴장된 상태예요. 오늘 밤은 일찍 쉬고 무리하지 마세요.",42],
+          ["스트레스","몸이 쉬고 싶어 해요. 오늘은 수면을 먼저 챙기세요.",22]],
+  hrvLabel:"드래그해서 HRV 시험하기 (ms):",
+  stateNote2:"4단계: 완전 릴랙스 / Chill / Tense / 스트레스. 내 HRV 분포 기준으로 판단하며 실시간 모니터링이 아닙니다.",
+  sleepTitle:"어젯밤 수면 점수", scoreUnit:"점",
+  sleepFormula:"시간 50 + 규칙성 30 + 중단 20, 자동 계산이라 직접 입력할 필요 없어요.",
+  hoursLabel:"잔 시간:", regLabel:"생활 규칙성 (0–100%):",
+  moodTitle:"기분 달력 · 이번 달",
+  moodNote:"밤에 오늘의 기분을 고르면 달력에 들어가요. 아래 얼굴을 눌러보세요:",
+  busy:"바쁨", daySuffix:"일",
+  periodTitle:"생리 예측 카운트다운",
+  periodBig:d=>d+"일 남음", periodBtn:d=>d+"일 남음",
+  periodNote:"평균 주기로 예측합니다(데모). 풀 버전에는 손목 온도 패턴 학습과 배란 예측이 있고, 학습한 밤 수를 솔직하게 보여줍니다.",
+  trendTitle:"최근 7일 수면 점수",
+  days:["월","화","수","목","금","토","일"],
+  trendNote:"무료 버전은 최근 7일만 보여줘요. 장기 추세 해석(왜 피곤한지, 주기와 어떤 관계인지)은 풀 버전에 있어요.",
+  widgetTitle:"홈 화면 위젯 미리보기", wSleepLabel:"수면", wMood:"기분 기록",
+  widgetNote:"iPhone 직사각형 위젯 — 눈을 뜨자마자 오늘 상태를 봐요.",
+  compareTitle:"무료 vs 풀 버전", thLite:"Lite (이 저장소)", thFull:"풀 버전 · Capafy US$4.99 일회성",
+  rowCore:"수달 HRV 상태 / 수면 점수 / 기분 달력 / 생리 예측 / 위젯",
+  rowCoreLite:"✅ 데모 + Skill", rowCoreFull:"✅ Apple 건강과 동기화",
+  rowTrend:"추세", rowTrendLite:"최근 7일", rowTrendFull:"장기 추세 해석",
+  rowWrist:"손목 온도 패턴 / 배란 예측",
+  rowExtra:"테마 꾸미기 / 기분 월간 리포트 / 잠꼬대 정리",
+  capafyBtn:"풀 버전은 Capafy에서 →",
+  sisterNote:"심사 통과 후 직접 링크로 바꿉니다. 자매 프로젝트:",
+  shotTitle:"미리보기", shotNote:"이 스크린샷은 위 언어 전환에 맞춰 함께 바뀝니다 — 한국어 / English / 中文 / 日本語 네 가지 언어를 지원해요.",
+  footer:"일기와 자기 관찰 도구이며 의료기기가 아닙니다. 진단이나 치료 조언을 하지 않습니다. 생리·배란 수치는 추정값입니다. 건강 데이터는 로컬/내 공간에만 저장되며 추적이 없습니다."
+}
+};
 const $=id=>document.getElementById(id);
+let lang="en", periodDays=6;
+const faces=["😊","💗","😌","😴","😐","😢","💪","🌙","🍰","🎧","🌧️",null]; // last = localized "busy"
+const demo=[0,2,1,3,0,4,2,1,0,5,2,3,0,1,6,2,0,3,1,2,4,0,1,7,2,0,3,1,2,0];
+const today=new Date().getDate();
+const week=[78,82,75,88,85,80,85];
+function faceText(i){return faces[i]===null?I18N[lang].busy:faces[i];}
+function buildCal(){
+  const cal=$("cal");cal.innerHTML="";
+  for(let d=1;d<=30;d++){const s=document.createElement("span");s.textContent=faceText(demo[d-1]);
+    if(d===today)s.className="today";s.title=d+I18N[lang].daySuffix;cal.appendChild(s);}
+  const moods=$("moods");moods.innerHTML="";
+  faces.forEach((f,i)=>{const b=document.createElement("button");b.className="ghost";b.textContent=faceText(i);
+    b.onclick=()=>{cal.children[today-1].textContent=faceText(i);
+      [...moods.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");};
+    moods.appendChild(b);});
+}
+function buildBars(){
+  const bars=$("bars");bars.innerHTML="";
+  week.forEach((v,i)=>{const d=document.createElement("div");d.style.height=v+"%";
+    d.innerHTML="<label>"+I18N[lang].days[i]+" "+v+"</label>";bars.appendChild(d);});
+}
 function stateOf(hrv){
-  if(hrv>=75)return["超放松","HRV 很高，身体在好好恢复，今天可以慢慢来。",92];
-  if(hrv>=45)return["Chill","HRV 在你的舒服区里，今天适合正常节奏。",65];
-  if(hrv>=30)return["Tense","有点紧绷，今晚早点休息，别硬撑。",42];
-  return["ストレス","身体在喊累，今天优先休息和睡觉。",22];
+  const s=I18N[lang].states;
+  if(hrv>=75)return s[0]; if(hrv>=45)return s[1]; if(hrv>=30)return s[2]; return s[3];
 }
 function render(){
   const hrv=+$("hrv").value;$("hrvVal").textContent=hrv;
@@ -148,20 +332,34 @@ function render(){
   $("hoursVal").textContent=hours;$("regVal").textContent=reg;
   const score=Math.round(50*Math.min(hours/8,1)+30*reg/100+15);
   $("sleepScore").textContent=score;$("wSleep").textContent=score;
+  $("periodBig").textContent=I18N[lang].periodBig(periodDays);
+  $("wPeriod").textContent=I18N[lang].periodBig(periodDays);
+  document.querySelectorAll("[data-period]").forEach(b=>{
+    b.textContent=I18N[lang].periodBtn(+b.dataset.period);});
+}
+function setPeriod(d){periodDays=d;render();}
+function setLang(l){
+  if(!I18N[l])l="en"; lang=l;
+  const t=I18N[l];
+  document.documentElement.lang=t.htmlLang;
+  document.title=t.title;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const v=t[el.dataset.i18n]; if(typeof v==="string")el.textContent=v;});
+  document.querySelectorAll(".langbar button").forEach(b=>
+    b.classList.toggle("on",b.dataset.lang===l));
+  $("shotImg").src="docs/screenshot-"+l+".png";
+  $("shotImg").alt=t.shotTitle+" · Otterly Health Lite ("+l+")";
+  try{localStorage.setItem("otterly-health-lang",l);}catch(e){}
+  buildCal();buildBars();render();
 }
 ["hrv","hours","reg"].forEach(id=>$(id).addEventListener("input",render));
-function setPeriod(d){$("periodDays").textContent=d;$("wPeriod").textContent=d;}
-const faces=["😊","💗","😌","😴","😐","😢","💪","🌙","🍰","🎧","🌧️","忙"];
-const demo=[0,2,1,3,0,4,2,1,0,5,2,3,0,1,6,2,0,3,1,2,4,0,1,7,2,0,3,1,2,0];
-const cal=$("cal");const today=new Date().getDate();
-for(let d=1;d<=30;d++){const s=document.createElement("span");s.textContent=faces[demo[d-1]];if(d===today)s.className="today";s.title=d+" 日";cal.appendChild(s);}
-const moods=$("moods");
-faces.forEach((f,i)=>{const b=document.createElement("button");b.className="ghost";b.textContent=f;
-  b.onclick=()=>{cal.children[today-1].textContent=f;[...moods.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");};
-  moods.appendChild(b);});
-const week=[78,82,75,88,85,80,85],days=["一","二","三","四","五","六","日"];
-week.forEach((v,i)=>{const d=document.createElement("div");d.style.height=v+"%";d.innerHTML="<label>"+days[i]+" "+v+"</label>";$("bars").appendChild(d);});
-render();
+(function init(){
+  const q=new URLSearchParams(location.search);
+  if(q.get("shot"))$("showcase").style.display="none";
+  let l=q.get("lang");
+  if(!l){try{l=localStorage.getItem("otterly-health-lang");}catch(e){}}
+  setLang(l||"en");
+})();
 </script>
 </body>
 </html>
