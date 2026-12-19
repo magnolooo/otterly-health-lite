@@ -1,5 +1,7 @@
 # Otterly Health Lite 🦦
 
+**English** | [中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
+
 **An otter who knows whether you're tired today.**
 
 Otterly Health turns your body numbers into one glanceable page: an otter
@@ -14,8 +16,6 @@ runs entirely in your browser, demo data clearly labelled.
 ```sh
 npx skills add magnolooo/otterly-health-lite
 ```
-
-> 中文说明：[README.zh-CN.md](README.zh-CN.md)
 
 ![Otterly Health Lite demo in English: otter HRV state, sleep score, mood calendar and period countdown on a pale-yellow page](docs/screenshot-en.png)
 

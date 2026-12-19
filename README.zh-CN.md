@@ -1,5 +1,7 @@
 # Otterly Health Lite 🦦 小水獭身体日记
 
+[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
+
 **打开就是一只知道你今天累不累的小水獭。**
 
 HRV 四档状态、睡眠分、记心情月历、经期倒计时，一屏看完；桌面小组件一睁眼就看到。
@@ -11,9 +13,7 @@ HRV 四档状态、睡眠分、记心情月历、经期倒计时，一屏看完�
 npx skills add magnolooo/otterly-health-lite
 ```
 
-> English: [README.md](README.md)
-
-![Otterly Health Lite 英文演示：小水獭 HRV 状态、睡眠分、心情月历与经期倒计时](docs/screenshot-en.png)
+![Otterly Health Lite 中文演示：小水獭 HRV 状态、睡眠分、心情月历与经期倒计时](docs/screenshot-zh.png)
 
 演示页可切换 **中文 / English / 日本語 / 한국어**（默认英文），描述文案和
 预览截图都会跟着语言一起换。四语截图：[English](docs/screenshot-en.png) ·
