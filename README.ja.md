@@ -38,8 +38,8 @@ npx skills add magnolooo/otterly-health-lite
 | テーマの着せ替え / 気分の月次レポート / 寝言メモ | — | ✅ |
 | 価格 | 無料 | Capafy で US$4.99 買い切り |
 
-**完全版：** https://capafy.ai/zh/publisher/Magnolooo
-（Capafy の審査が通ったら直リンクに差し替えます。サブスクなし、買い切りです。）
+**完全版：** https://capafy.ai/zh/agent/otterly-health-%E5%B0%8F%E6%B0%B4%E7%8D%AD%E6%97%A5%E8%AE%B0-apple%E5%81%A5%E5%BA%B7-hrv-%E7%9D%A1%E7%9C%A0%E5%88%86-%E5%A7%A8%E5%A6%88%E9%A2%84%E6%B5%8B-%E5%B0%8F%E7%BB%84%E4%BB%B6/6201281932
+（US$4.99 買い切り、サブスクなし。）
 
 ## 正直な動作条件と境界
 

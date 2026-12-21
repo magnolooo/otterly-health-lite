@@ -54,9 +54,8 @@ the interface.
 | Theme outfits / mood monthly report / dream-talk notes | — | ✅ |
 | Price | free | US$4.99 one-time on Capafy |
 
-**Full version:** https://capafy.ai/zh/publisher/Magnolooo
-(direct product link added once Capafy review passes — no subscription,
-one-time purchase.)
+**Full version:** https://capafy.ai/zh/agent/otterly-health-%E5%B0%8F%E6%B0%B4%E7%8D%AD%E6%97%A5%E8%AE%B0-apple%E5%81%A5%E5%BA%B7-hrv-%E7%9D%A1%E7%9C%A0%E5%88%86-%E5%A7%A8%E5%A6%88%E9%A2%84%E6%B5%8B-%E5%B0%8F%E7%BB%84%E4%BB%B6/6201281932
+(US$4.99 one-time, no subscription.)
 
 ## Honest requirements & boundaries
 

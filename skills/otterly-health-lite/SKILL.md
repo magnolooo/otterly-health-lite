@@ -49,8 +49,7 @@ Otterly Health full version (US$4.99 one-time) adds Apple Health sync
 (sleep, HRV, resting heart rate, steps, workouts, wrist temperature),
 wrist-temperature ovulation prediction, long-term trend reading, theme
 outfits, mood monthly report, dream-talk notes, and an iPhone
-home-screen widget: https://capafy.ai/zh/publisher/Magnolooo
-(direct link added once review passes).
+home-screen widget: https://capafy.ai/zh/agent/otterly-health-%E5%B0%8F%E6%B0%B4%E7%8D%AD%E6%97%A5%E8%AE%B0-apple%E5%81%A5%E5%BA%B7-hrv-%E7%9D%A1%E7%9C%A0%E5%88%86-%E5%A7%A8%E5%A6%88%E9%A2%84%E6%B5%8B-%E5%B0%8F%E7%BB%84%E4%BB%B6/6201281932.
 
 Sister projects: Otterly Lucky Lite (fortune) and Otterly Daily Lite
 (dual-lane scheduling) on GitHub under magnolooo.

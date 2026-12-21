@@ -38,8 +38,8 @@ npx skills add magnolooo/otterly-health-lite
 | 테마 꾸미기 / 기분 월간 리포트 / 잠꼬대 메모 | — | ✅ |
 | 가격 | 무료 | Capafy US$4.99 일회성 구매 |
 
-**완전판:** https://capafy.ai/zh/publisher/Magnolooo
-(Capafy 심사가 통과하면 직접 링크로 바꿉니다. 구독 없이 한 번만 결제합니다.)
+**완전판:** https://capafy.ai/zh/agent/otterly-health-%E5%B0%8F%E6%B0%B4%E7%8D%AD%E6%97%A5%E8%AE%B0-apple%E5%81%A5%E5%BA%B7-hrv-%E7%9D%A1%E7%9C%A0%E5%88%86-%E5%A7%A8%E5%A6%88%E9%A2%84%E6%B5%8B-%E5%B0%8F%E7%BB%84%E4%BB%B6/6201281932
+(US$4.99 일회성 구매, 구독 없음.)
 
 ## 솔직한 사용 조건과 한계
 
